@@ -266,6 +266,20 @@ setInterval(() => { if (!document.hidden) burst(); }, 1400);
   }
   requestAnimationFrame(draw);
 })();
+  const bgMusic = new Audio('./media/song.mp3');
+bgMusic.loop = true;
+
+function startMusic() {
+  bgMusic.play().catch(() => {});
+}
+
+window.addEventListener('load', startMusic);
+['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+  document.addEventListener(evt, startMusic, { once: true });
+});
+  <button onclick="bgMusic.paused ? bgMusic.play() : bgMusic.pause()" style="position:fixed;bottom:16px;right:16px;z-index:9999;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;">
+  🔊 Music
+</button>
 </script>
 </body>
 </html>
