@@ -64,6 +64,7 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#00
 .roll{position:absolute;width:48px;height:22px;border-radius:11px;box-shadow:inset 0 -4px 6px #0003}
 .roll::after{content:'';position:absolute;left:20px;width:7px;height:100%;background:#c4475f}
 .letter{font-size:1.35rem}
+.music-btn{position:fixed;bottom:16px;right:16px;z-index:9999;padding:8px 14px;border-radius:999px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -75,7 +76,7 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#00
   <h1 id="title" dir="ltr"></h1>
   <p id="count"></p>
   <button id="open">افتحي هديتك 🎁</button>
-  <audio id="song" loop></audio>
+  <audio id="song" loop preload="auto"></audio>
 </section>
 <section id="gift">
   <h2>صورنا سوا</h2>
@@ -103,7 +104,7 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#00
 </section>
 <section>
   <p class="letter">كل سنة وإنتي طيبة يا bipoo.وهابي نيو ييييير يا روح قلبي انت<br>السنة اللي فاتت مكنتش أحلى حاجه  والسنة الجاية مش عايز منها غير إني أفضل جنبك ونفضل مع بعض العمر كلو وانشاء الله السنه دي هتبقا احسن من اي سنه عدت علينا والله يبنتي انا بعشقكك من كل قلبي والله عشان بعتبرك انتي بنتي و حبيبتي و حياتي كلها والله العظيم يبنتي انت كل حياتي و ضحكتك أحلى حاجة بتحصل في يومي، ووجودك ده لوحدو عندي بالدنيا<br>يارب تبقى سنة مليانة فرح بس ياااااااارب ، وفي النهايه احب اقولك ارشقو في ال بعشقو و Happy new year<br>بحبك يا بيبوووووو❤️</p>
-  <p class="heart">♥</p>
+  <p class="heart">♥️</p>
 </section>
 <section>
   <h2 id="q">لسه بتحبيني؟</h2>
@@ -131,8 +132,8 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#00
   <p class="step">12. إني أعدي صافي 😂</p>
 </section>
 <script>
-// عدّل هنا
-const SONG = "";
+// عدّل هنا اسم الأغنية جوه مجلد media
+const SONG = "media/song.mp3";
 const PHOTOS = [["media/p1.jpg", "أحلى اتنين"], ["media/p2.jpg", "وإنتي جنبي"], ["media/p3.jpg", "ضحكتنا"], ["media/p4.jpg", "صباح الجمال"], ["media/p5.jpg", "الضحكة دي"], ["media/p6.jpg", "بيبو"], ["media/p7.jpg", "بوزة بيبو 😘"], ["media/p8.jpg", "زعلانين ولا إيه؟"], ["media/p9.jpg", "تمام يا فندم 👍"], ["media/p10.jpg", "قريبين أوي"], ["media/p11.jpg", "أماني"], ["media/p12.jpg", "جنان رسمي"], ["media/p13.jpg", "ومبنبطلش ضحك"], ["media/p14.jpg", "عصابة بيبو 😂"]];
 
 const $ = id => document.getElementById(id);
@@ -142,12 +143,20 @@ PHOTOS.forEach(([src, text]) => {
   if (src) { el.src = src; el.alt = text; } else el.textContent = '📷';
   f.append(el); $('photos').append(f);
 });
-if (SONG) $('song').src = SONG;
+
+const songEl = $('song');
+if (SONG) songEl.src = SONG;
+
+function playSong() {
+  if (!SONG) return;
+  songEl.play().catch(() => {});
+}
+
 $('open').onclick = () => {
-  if (SONG) $('song').play().catch(() => {});
+  playSong();
   for (let i = 0; i < 5; i++) setTimeout(burst, i * 250);
   for (let i = 0; i < 30; i++) setTimeout(() => {
-    const h = document.createElement('span'); h.className = 'fly'; h.textContent = i % 3 ? '♥' : '🎁';
+    const h = document.createElement('span'); h.className = 'fly'; h.textContent = i % 3 ? '♥️' : '🎁';
     h.style.cssText = `left:${Math.random()*92}%;font-size:${20 + Math.random()*24}px;animation-duration:${2 + Math.random()*2}s`;
     document.body.append(h); setTimeout(() => h.remove(), 4000);
   }, i * 60);
@@ -174,7 +183,7 @@ function typeTitle() {
 }
 tick(); setInterval(tick, 1000);
 document.querySelectorAll('video').forEach(v => {
-  v.onplay = () => { document.querySelectorAll('video').forEach(o => o !== v && o.pause()); $('song').pause(); };
+  v.onplay = () => { document.querySelectorAll('video').forEach(o => o !== v && o.pause()); songEl.pause(); };
 });
 let unlocked = false, taps = 0;
 function guard() {
@@ -230,11 +239,11 @@ for (let i = 0; i < 70; i++) {
 }
 setInterval(() => {
   if (document.hidden) return;
-  const h = document.createElement('span'); h.className = 'fly'; h.textContent = '♥';
+  const h = document.createElement('span'); h.className = 'fly'; h.textContent = '♥️';
   h.style.left = Math.random()*95 + '%'; h.style.fontSize = 14 + Math.random()*22 + 'px';
   document.body.append(h); setTimeout(() => h.remove(), 8000);
 }, 700);
-$('go').onclick = () => { $('gate').classList.add('gone'); typeTitle(); for (let i = 0; i < 6; i++) setTimeout(burst, i*200); if (SONG) $('song').play().catch(() => {}); };
+$('go').onclick = () => { $('gate').classList.add('gone'); typeTitle(); for (let i = 0; i < 6; i++) setTimeout(burst, i*200); playSong(); };
 document.querySelector('.env').onclick = $('go').onclick;
 const letter = document.querySelector('.letter'), full = letter.innerText;
 new IntersectionObserver((entries, o) => {
@@ -266,20 +275,12 @@ setInterval(() => { if (!document.hidden) burst(); }, 1400);
   }
   requestAnimationFrame(draw);
 })();
-  const bgMusic = new Audio('./media/song.mp3');
-bgMusic.loop = true;
 
-function startMusic() {
-  bgMusic.play().catch(() => {});
-}
-
-window.addEventListener('load', startMusic);
-['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-  document.addEventListener(evt, startMusic, { once: true });
+window.addEventListener('load', playSong);
+['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+  document.addEventListener(evt, playSong, { once: true });
 });
-  <button onclick="bgMusic.paused ? bgMusic.play() : bgMusic.pause()" style="position:fixed;bottom:16px;right:16px;z-index:9999;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;">
-  🔊 Music
-</button>
 </script>
+<button class="music-btn" type="button" onclick="const s=document.getElementById('song');if(!s.src)return;s.paused?s.play().catch(()=>{}):s.pause();">🔊 Music</button>
 </body>
 </html>
