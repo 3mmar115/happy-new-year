@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنة حلوة يا حبيبتي 2027</title>
+<meta name="claude:search" content="صفحة تهنئة رومانسية بالسنة الجديدة 2027 بخلفية ليل وألعاب نارية ذهبية، فيها عد تنازلي وصور وأغنية ورسالة حب.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101538;--deep:#070a20;--gold:#f2c15b;--ivory:#fff5df;--rose:#e88a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(var(--deep),var(--night) 45%,#2a1b45);color:var(--ivory);font-family:Tajawal,sans-serif;text-align:center;line-height:1.9;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{position:relative;padding:64px 20px;max-width:720px;margin:auto}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+h1,h2,.letter{font-family:'Aref Ruqaa',serif}
+h1{font-size:clamp(2.8rem,13vw,5.5rem);line-height:1.5;color:var(--gold);text-shadow:0 0 30px #f2c15b66}
+h2{font-size:2rem;color:var(--gold);margin-bottom:28px}
+#count{font-size:1.3rem;font-variant-numeric:tabular-nums}
+button{font:700 1.1rem Tajawal,sans-serif;background:var(--gold);color:var(--deep);border:0;border-radius:40px;padding:14px 32px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+figure{background:var(--ivory);color:var(--night);padding:10px 10px 6px;transform:rotate(-3deg);box-shadow:0 14px 30px #0008}
+figure:nth-child(even){transform:rotate(3deg)}
+figure div,figure img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9cdb8;font-size:3rem}
+figcaption{font-family:'Aref Ruqaa',serif;font-size:1.2rem}
+.letter{font-size:1.5rem;line-height:2.3}
+.heart{font-size:4rem;color:var(--rose);animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.heart{animation:none}canvas{display:none}}
+#gate{position:fixed;inset:0;z-index:5;background:radial-gradient(circle,#2a1b45,#070a20 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity 1s,visibility 1s}
+#gate.gone{opacity:0;visibility:hidden}
+.env{width:220px;height:145px;background:var(--ivory);position:relative;border-radius:8px;box-shadow:0 0 60px #f2c15b88;animation:float 3s ease-in-out infinite;cursor:pointer}
+.env::before{content:'';position:absolute;inset:0 0 40%;background:#ead8b5;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env::after{content:'❤';position:absolute;top:62px;left:90px;font-size:40px;color:#c4475f}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+.moon{width:90px;height:90px;border-radius:50%;box-shadow:-24px 14px 0 0 var(--gold);filter:drop-shadow(0 0 18px #f2c15b);margin-inline-start:40px;animation:float 6s ease-in-out infinite}
+.star,.fly{position:fixed;pointer-events:none}
+.star{width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.1;transform:scale(2)}}
+.fly{bottom:-40px;color:var(--rose);animation:up 8s linear forwards;z-index:2}
+@keyframes up{to{transform:translateY(-110vh) rotate(60deg);opacity:0}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{min-height:150px;padding:14px;border:2px solid var(--gold);border-radius:80px 80px 14px 14px;background:#ffffff10;color:var(--ivory);transition:transform .35s}
+.card.turn{transform:scaleX(0)}
+.card.on{background:var(--gold);color:var(--deep)}
+@media(prefers-reduced-motion:reduce){.fly{display:none}.star,.env,.moon{animation:none}}
+.photos figure{opacity:0;translate:0 90px;scale:.6;transition:opacity .9s,translate .9s,scale .9s cubic-bezier(.2,1.6,.4,1)}
+.photos figure:nth-child(odd){translate:-70px 90px}
+.photos figure:nth-child(even){translate:70px 90px}
+.photos figure.in{opacity:1;translate:0 0;scale:1}
+.big{font-size:2.6rem;color:var(--gold);font-weight:700}
+.step{border:2px solid var(--gold);border-radius:18px;padding:14px;margin-bottom:16px;background:#ffffff10}
+.row{display:flex;gap:20px;justify-content:center;min-height:120px;align-items:center}
+.ghost{background:transparent;color:var(--ivory);border:2px solid var(--ivory);transition:translate .25s}
+.note{font-family:'Aref Ruqaa',serif;font-size:1.5rem;margin:18px 0;min-height:3em}
+#lock{position:fixed;inset:0;z-index:9;background:radial-gradient(circle,#2a1b45,#070a20 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#lock[hidden]{display:none}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.slip{position:relative;z-index:3;background:var(--ivory);color:var(--night);font-family:'Aref Ruqaa',serif;font-size:1.5rem;border-radius:6px;padding:18px;min-height:100px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px #0008;margin-bottom:20px}
+.jarbox{display:block;margin:0 auto;width:260px;background:none;padding:0;border-radius:0}
+.lid{display:block;width:170px;height:38px;margin:auto;border-radius:10px;background:var(--gold)}
+.glass{display:block;position:relative;height:290px;border:4px solid #cfe6ff99;border-radius:40px 40px 60px 60px;background:#ffffff18;overflow:hidden}
+.roll{position:absolute;width:48px;height:22px;border-radius:11px;box-shadow:inset 0 -4px 6px #0003}
+.roll::after{content:'';position:absolute;left:20px;width:7px;height:100%;background:#c4475f}
+.letter{font-size:1.35rem}
+</style>
+</head>
+<body>
+<div id="lock"><p class="big" id="pad">🔒</p><h2>هديتك مستنياكي الساعة 12</h2><p id="left"></p><button id="try">افتحي</button><p class="note" id="oops" aria-live="polite"></p></div>
+<div id="gate"><h2>جالك جواب يا bipoo</h2><div class="env"></div><button id="go">افتحي الظرف</button></div>
+<canvas id="sky"></canvas>
+<section class="hero">
+  <div class="moon"></div>
+  <h1 id="title" dir="ltr"></h1>
+  <p id="count"></p>
+  <button id="open">افتحي هديتك 🎁</button>
+  <audio id="song" loop></audio>
+</section>
+<section id="gift">
+  <h2>صورنا سوا</h2>
+  <div class="photos" id="photos"></div>
+</section>
+<section>
+  <h2>لحظاتنا</h2>
+  <div class="photos"><figure><video src="media/v1.mp4" poster="media/v1.jpg" controls playsinline preload="none"></video></figure><figure><video src="media/v2.mp4" poster="media/v2.jpg" controls playsinline preload="none"></video></figure><figure><video src="media/v3.mp4" poster="media/v3.jpg" controls playsinline preload="none"></video></figure><figure><video src="media/v4.mp4" poster="media/v4.jpg" controls playsinline preload="none"></video></figure><figure><video src="media/v5.mp4" poster="media/v5.jpg" controls playsinline preload="none"></video></figure></div>
+</section>
+<section>
+  <h2>بقالنا مع بعض</h2>
+  <p class="big" id="days"></p>
+  <p id="since"></p>
+  <p class="note">وهنكمل العمر كلو ❤️</p>
+</section>
+<section>
+  <h2>قصتنا</h2>
+  <p class="step">4 يناير 2024<br>أول يوم لينا، وأحلى بداية</p>
+  <p class="step">النهارده<br>لسه بختارك كل يوم</p>
+  <p class="step">2027<br>سنة جديدة وإيدي في إيدك</p>
+</section>
+<section>
+  <h2>ليه بحبك؟</h2>
+  <div class="cards" id="cards"></div>
+</section>
+<section>
+  <p class="letter">كل سنة وإنتي طيبة يا bipoo.وهابي نيو ييييير يا روح قلبي انت<br>السنة اللي فاتت مكنتش أحلى حاجه  والسنة الجاية مش عايز منها غير إني أفضل جنبك ونفضل مع بعض العمر كلو وانشاء الله السنه دي هتبقا احسن من اي سنه عدت علينا والله يبنتي انا بعشقكك من كل قلبي والله عشان بعتبرك انتي بنتي و حبيبتي و حياتي كلها والله العظيم يبنتي انت كل حياتي و ضحكتك أحلى حاجة بتحصل في يومي، ووجودك ده لوحدو عندي بالدنيا<br>يارب تبقى سنة مليانة فرح بس ياااااااارب ، وفي النهايه احب اقولك ارشقو في ال بعشقو و Happy new year<br>بحبك يا بيبوووووو❤️</p>
+  <p class="heart">♥</p>
+</section>
+<section>
+  <h2 id="q">لسه بتحبيني؟</h2>
+  <div class="row"><button id="yes">أكيد</button><button id="no" class="ghost">لا</button></div>
+</section>
+<section>
+  <h2>برطمان الرسايل</h2>
+  <p class="slip" id="note" aria-live="polite">دوسي على البرطمان</p>
+  <button class="jarbox" id="jar" aria-label="طلّعي رسالة"><span class="lid"></span><span class="glass" id="glass"></span></button>
+  <p>كل ضغطة رسالة 💌</p>
+</section>
+<section>
+  <h2>أمنياتنا في 2027</h2>
+  <p class="step">1. نسافر سوا 😂😂</p>
+  <p class="step">2. نعمل مشاريع وننجح</p>
+  <p class="step">3. نروح جنينة الحيوانات 😂😂</p>
+  <p class="step">4. نعمل حاجة جديدة في عيد ميلادك</p>
+  <p class="step">5. نعمل حاجة جديدة في عيد ميلادي</p>
+  <p class="step">6. نحل مشكلة ماما 🥺💔</p>
+  <p class="step">7. نفهم بعض أكتر</p>
+  <p class="step">8. نروح Photo Booth</p>
+  <p class="step">9. نفضل سوا</p>
+  <p class="step">10. علاقتنا تفضل حلوة العمر كله</p>
+  <p class="step">11. نعمل مشاريعنا ونبقى بيزنس قد الدنيا</p>
+  <p class="step">12. إني أعدي صافي 😂</p>
+</section>
+<script>
+// عدّل هنا
+const SONG = "";
+const PHOTOS = [["media/p1.jpg", "أحلى اتنين"], ["media/p2.jpg", "وإنتي جنبي"], ["media/p3.jpg", "ضحكتنا"], ["media/p4.jpg", "صباح الجمال"], ["media/p5.jpg", "الضحكة دي"], ["media/p6.jpg", "بيبو"], ["media/p7.jpg", "بوزة بيبو 😘"], ["media/p8.jpg", "زعلانين ولا إيه؟"], ["media/p9.jpg", "تمام يا فندم 👍"], ["media/p10.jpg", "قريبين أوي"], ["media/p11.jpg", "أماني"], ["media/p12.jpg", "جنان رسمي"], ["media/p13.jpg", "ومبنبطلش ضحك"], ["media/p14.jpg", "عصابة بيبو 😂"]];
+
+const $ = id => document.getElementById(id);
+PHOTOS.forEach(([src, text]) => {
+  const f = document.createElement('figure');
+  const el = document.createElement(src ? 'img' : 'div');
+  if (src) { el.src = src; el.alt = text; } else el.textContent = '📷';
+  f.append(el); $('photos').append(f);
+});
+if (SONG) $('song').src = SONG;
+$('open').onclick = () => {
+  if (SONG) $('song').play().catch(() => {});
+  for (let i = 0; i < 5; i++) setTimeout(burst, i * 250);
+  for (let i = 0; i < 30; i++) setTimeout(() => {
+    const h = document.createElement('span'); h.className = 'fly'; h.textContent = i % 3 ? '♥' : '🎁';
+    h.style.cssText = `left:${Math.random()*92}%;font-size:${20 + Math.random()*24}px;animation-duration:${2 + Math.random()*2}s`;
+    document.body.append(h); setTimeout(() => h.remove(), 4000);
+  }, i * 60);
+  setTimeout(() => {
+    const from = scrollY, dist = $('gift').getBoundingClientRect().top, t0 = performance.now();
+    requestAnimationFrame(function step(now) {
+      const p = Math.min((now - t0) / 1800, 1);
+      const e = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+      scrollTo(0, from + dist * e);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }, 700);
+};
+function tick() {
+  const s = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
+  if (s <= 0) { $('count').textContent = '2027 ✨'; return; }
+  $('count').textContent = `فاضل ${Math.floor(s/3600)} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`;
+}
+let typing;
+function typeTitle() {
+  const t = 'Happy New Year ya biboo'; let n = 0; clearInterval(typing);
+  $('title').textContent = '';
+  typing = setInterval(() => { $('title').textContent = t.slice(0, ++n); if (n >= t.length) clearInterval(typing); }, 110);
+}
+tick(); setInterval(tick, 1000);
+document.querySelectorAll('video').forEach(v => {
+  v.onplay = () => { document.querySelectorAll('video').forEach(o => o !== v && o.pause()); $('song').pause(); };
+});
+let unlocked = false, taps = 0;
+function guard() {
+  const s = Math.ceil((new Date(2027, 0, 1) - Date.now()) / 1000);
+  const open = unlocked || s <= 0;
+  $('lock').hidden = open;
+  document.documentElement.style.overflow = open ? '' : 'hidden';
+  if (!open) $('left').textContent = `فاضل ${Math.floor(s/3600)} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`;
+}
+guard(); setInterval(guard, 500);
+$('try').onclick = () => { $('oops').textContent = 'مستعجلة عليا يا بيبووووو! لسه الساعة مجتش 12، قفشتك 😂 مش قولتلك متفتحوش دلوقت'; };
+$('pad').onclick = () => { if (++taps >= 5) { unlocked = true; guard(); } };
+const party = () => { for (let i = 0; i < 8; i++) setTimeout(burst, i * 180); };
+function together() {
+  const ms = Date.now() - new Date(2024, 0, 4);
+  $('days').textContent = Math.floor(ms / 864e5) + ' يوم';
+  $('since').textContent = `و ${Math.floor(ms/36e5)%24} ساعة و ${Math.floor(ms/6e4)%60} دقيقة و ${Math.floor(ms/1e3)%60} ثانية`;
+}
+together(); setInterval(together, 1000);
+const run = e => { e.preventDefault(); $('no').style.translate = `${(Math.random()-.5)*180}px ${(Math.random()-.5)*160}px`; };
+$('no').onpointerenter = run; $('no').onpointerdown = run; $('no').onclick = run;
+$('yes').onclick = () => { $('q').textContent = 'وأنا بموت فيكي ❤️'; party(); };
+const notes = ['وحشتيني حتى وإنتي معايا','ضحكتك بتصلح يومي','إنتي أحلى صدفة','فخور بيكي دايمًا','لو رجع الزمن هختارك تاني','خلي بالك من نفسك عشاني'];
+let k = 0;
+for (let i = 0; i < 26; i++) {
+  const r = document.createElement('i'); r.className = 'roll';
+  r.style.cssText = `left:${8 + (i%4)*21 + Math.random()*8}%;bottom:${6 + Math.floor(i/4)*10 + Math.random()*4}%;rotate:${Math.random()*70-35}deg;background:${['#fff5df','#ffd3dc','#ffe7a8'][i%3]}`;
+  $('glass').append(r);
+}
+$('jar').onclick = () => {
+  $('note').textContent = notes[k++ % notes.length];
+  $('jar').animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'7deg'},{rotate:'0deg'}], 400);
+  $('note').animate([{translate:'0 230px',scale:'.1',rotate:'-25deg',opacity:0},{translate:'0 80px',scale:'.3',rotate:'15deg',opacity:1,offset:.45},{translate:'0 0',scale:'1',rotate:'-2deg',opacity:1}], {duration:1100, easing:'cubic-bezier(.2,.9,.3,1.2)'});
+};
+const seen = new IntersectionObserver(list => list.forEach(x => {
+  x.target.classList.toggle('in', x.isIntersecting);
+}), {threshold: .2});
+document.querySelectorAll('.photos figure').forEach(f => seen.observe(f));
+
+[['ضحكتك','بتنسيني تعب اليوم كله'],['قلبك','أطيب قلب عرفته'],['وجودك','بيخليني مطمن'],['إنتي','أحلى حاجة حصلتلي']].forEach(([front, back]) => {
+  const b = document.createElement('button');
+  b.className = 'card'; b.textContent = front;
+  b.onclick = () => {
+    b.classList.add('turn');
+    setTimeout(() => { const on = b.classList.toggle('on'); b.textContent = on ? back : front; b.classList.remove('turn'); }, 350);
+  };
+  $('cards').append(b);
+});
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('i'); s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;
+  document.body.append(s);
+}
+setInterval(() => {
+  if (document.hidden) return;
+  const h = document.createElement('span'); h.className = 'fly'; h.textContent = '♥';
+  h.style.left = Math.random()*95 + '%'; h.style.fontSize = 14 + Math.random()*22 + 'px';
+  document.body.append(h); setTimeout(() => h.remove(), 8000);
+}, 700);
+$('go').onclick = () => { $('gate').classList.add('gone'); typeTitle(); for (let i = 0; i < 6; i++) setTimeout(burst, i*200); if (SONG) $('song').play().catch(() => {}); };
+document.querySelector('.env').onclick = $('go').onclick;
+const letter = document.querySelector('.letter'), full = letter.innerText;
+new IntersectionObserver((entries, o) => {
+  if (!entries[0].isIntersecting) return;
+  o.disconnect(); letter.style.minHeight = letter.offsetHeight + 'px'; letter.style.whiteSpace = 'pre-line';
+  let n = 0; const t = setInterval(() => { letter.textContent = full.slice(0, ++n); if (n >= full.length) clearInterval(t); }, 45);
+}).observe(letter);
+
+const cv = $('sky'), g = cv.getContext('2d');
+let parts = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener('resize', size);
+function burst() {
+  const x = Math.random() * cv.width, y = Math.random() * cv.height * .6;
+  const color = ['#f2c15b', '#fff5df', '#e88a9a'][Math.random() * 3 | 0];
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * 6.283, v = 1 + Math.random() * 3;
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color});
+  }
+}
+setInterval(() => { if (!document.hidden) burst(); }, 1400);
+(function draw() {
+  g.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += .025; p.life -= .014;
+    g.globalAlpha = Math.max(p.life, 0); g.fillStyle = p.color;
+    g.fillRect(p.x, p.y, 2.5, 2.5);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
